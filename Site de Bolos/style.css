@@ -1,0 +1,426 @@
+/* --- 0. RESET GLOBAL --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+}
+
+html, body {
+    width: 100%;
+    overflow-x: hidden; 
+}
+
+/* --- 1. Variáveis e Configurações Globais --- */
+:root {
+    --cor-principal: #E91E63; /* Rosa/Cereja vibrante */
+    --cor-principal-hover: #C2185B;
+    --cor-texto: #5D4037; /* Marrom escuro (Chocolate) */
+    --cor-fundo: #FFFBF7; /* Creme/Off-white */
+    --cor-cinza-claro: #F5F5F5;
+    --cor-header: #FFFFFF;
+    --sombra: 0 4px 15px rgba(0, 0, 0, 0.05);
+
+    --fonte-corpo: 'Montserrat', sans-serif;
+    --fonte-destaque: 'Great Vibes', cursive;
+}
+
+html {
+    scroll-behavior: smooth; 
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    font-family: var(--fonte-corpo);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+section {
+    padding: 6rem 0;
+}
+
+h1, h2, h3 {
+    font-weight: 600;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+h2 {
+    font-size: 2.5rem;
+    font-family: var(--fonte-destaque);
+    text-align: center;
+    margin-bottom: 3rem;
+    font-weight: 400;
+    color: var(--cor-principal);
+}
+
+/* --- 2. Header / Navegação --- */
+header {
+    background-color: var(--cor-header);
+    box-shadow: var(--sombra);
+    position: sticky; 
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.logo {
+    font-family: var(--fonte-destaque);
+    font-size: 2.5rem;
+    font-weight: 400;
+    color: var(--cor-principal);
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--cor-texto);
+    font-weight: 600;
+    font-size: 1rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--cor-principal);
+}
+
+.nav-links .nav-cta {
+    background-color: var(--cor-principal);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.nav-links .nav-cta:hover {
+    background-color: var(--cor-principal-hover);
+    color: white;
+}
+
+.menu-hamburger {
+    display: none; 
+    cursor: pointer;
+}
+
+.menu-hamburger span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--cor-texto);
+    margin: 5px 0;
+    transition: all 0.3s ease;
+}
+
+/* --- 3. Seção Hero (Início) --- */
+/* --- 3. Seção Hero (Início) --- */
+.hero {
+    background: linear-gradient(rgba(93, 64, 55, 0.7), rgba(93, 64, 55, 0.7)), /* Ajusta a opacidade */
+                url('bolo-fundo.jpg') no-repeat center center/cover;
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 0 2rem;
+}
+
+.hero h1 {
+    font-family: var(--fonte-destaque);
+    font-size: 4.5rem;
+    font-weight: 400;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+}
+
+.hero p {
+    font-size: 1.3rem;
+    font-weight: 300;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.cta-button {
+    background-color: var(--cor-principal);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: var(--cor-principal-hover);
+    transform: translateY(-3px);
+}
+
+/* --- 4. Destaques (Grid de Bolos) --- */
+.destaques {
+    background-color: var(--cor-fundo);
+}
+
+.grid-bolos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.card-bolo {
+    background-color: var(--cor-header);
+    border-radius: 10px;
+    box-shadow: var(--sombra);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-bolo:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.card-bolo img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.card-content {
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.card-content h3 {
+    font-family: var(--fonte-destaque);
+    font-size: 2.2rem;
+    font-weight: 400;
+    color: var(--cor-texto);
+}
+
+.card-content p {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.preco {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--cor-principal);
+    display: block;
+}
+
+/* --- 5. Quem Somos (Sobre) --- */
+.sobre {
+  background-color: var(--cor-cinza-claro);
+  display: flex;
+  align-items: center;
+}
+
+.sobre-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: stretch; /* faz as duas colunas terem a mesma altura */
+}
+
+.sobre-imagem {
+  height: 100%;
+}
+
+.sobre-imagem img {
+  width: 150%;
+  height: 120%;
+  object-fit: cover; /* preenche completamente */
+  border-radius: 10px;
+  box-shadow: var(--sombra);
+}
+
+
+/* --- Cole este bloco --- */
+.sobre-texto {
+  background-color: var(--cor-header); /* Define o fundo branco (usando sua variável) */
+  border-radius: 10px;               /* Arredonda os cantos */
+  padding: 2.5rem;                   /* Adiciona um espaçamento interno para o texto não colar nas bordas */
+  height: auto;                      /* ESTA É A CORREÇÃO: Faz a altura se ajustar ao texto */
+}
+/* --- Fim do bloco --- */
+
+.sobre-texto h2 {
+    text-align: left;
+    margin-bottom: 1rem;
+}
+
+.sobre-texto h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--cor-texto);
+}
+
+.sobre-texto p {
+    margin-bottom: 2rem;
+    color: #555;
+}
+
+/* --- 6. Call to Action (Encomendas) --- */
+.encomendas {
+    background-color: var(--cor-cinza-claro);
+    text-align: center;
+}
+
+.encomendas p {
+    max-width: 500px;
+    margin: 0 auto 2rem auto;
+}
+
+.cta-button-grande {
+    display: inline-block;
+    background-color: #25D366; /* Cor do WhatsApp */
+    color: white;
+    padding: 1.2rem 3rem;
+    border-radius: 35px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    transition: background-color 0.3s ease;
+}
+
+.cta-button-grande:hover {
+    background-color: #128C7E;
+}
+
+.encomendas span {
+    font-size: 0.9rem;
+    color: #555;
+    display: block;
+}
+
+/* --- 7. Rodapé --- */
+footer {
+    background-color: var(--cor-texto);
+    color: #aaa;
+    text-align: center;
+    padding: 2.5rem 0;
+}
+
+/* --- Correção do botão na seção "Nossa História" --- */
+.sobre-texto .cta-button {
+  display: inline-block;
+  background-color: var(--cor-principal);
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 1rem 2.5rem;
+  border-radius: 50px; /* formato pílula */
+  margin-top: 1rem;
+  transition: all 0.3s ease;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+.sobre-texto .cta-button:hover {
+  background-color: var(--cor-principal-hover);
+  transform: translateY(-3px);
+}
+
+
+/* --- 8. Responsividade (Mobile) --- */
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 3rem;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 80px; 
+        right: -100%; 
+        width: 100%;
+        height: calc(100vh - 80px);
+        background-color: var(--cor-header);
+        flex-direction: column;
+        align-items: center;
+        padding-top: 3rem;
+        gap: 2rem;
+        transition: right 0.4s ease-in-out;
+    }
+
+    .nav-links.active {
+        right: 0; 
+    }
+
+    .menu-hamburger {
+        display: block;
+    }
+
+    .menu-hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 5px);
+    }
+    .menu-hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+    .menu-hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    /* === INÍCIO DO BLOCO DE CORREÇÃO === */
+    .sobre-grid {
+        grid-template-columns: 1fr; /* Coluna única */
+        align-items: stretch !important; /* Impede o "amassado" */
+    }
+
+    .sobre-imagem {
+        order: 1; /* Imagem vem primeiro */
+    }
+
+    /* AQUI ESTÁ A CORREÇÃO PRINCIPAL */
+    .sobre-imagem img {
+        width: 100%; /* << Imagem volta a ter 100% da tela */
+        height: auto;
+    }
+
+    .sobre-texto {
+        order: 2; /* Texto vem depois */
+        text-align: center; /* CENTRALIZA O TEXTO E O BOTÃO */
+    }
+
+    .sobre-texto h2 {
+        text-align: center;
+    }
+    /* === FIM DO BLOCO DE CORREÇÃO === */
+
+    .galeria-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cta-button-grande {
+        font-size: 1.1rem;
+        padding: 1rem 2.5rem;
+    }
+}
